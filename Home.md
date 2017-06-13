@@ -8,6 +8,8 @@ Welcome to the Villeneuve Lab documentation wiki!
 
 ## [VNC](https://github.com/villeneuvelab/documentation/wiki/Connect-to-VNC)
 
+## [Files organization](https://github.com/villeneuvelab/documentation/wiki/Files-organization)
+
 # TEP
 
 ## [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
