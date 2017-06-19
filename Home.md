@@ -15,3 +15,7 @@ Welcome to the Villeneuve Lab documentation wiki!
 ## [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
 
 ## [Using the pipeline](https://github.com/villeneuvelab/vlpp/blob/master/README.md)
+
+# Freesurfer
+
+## [Freesurfer Regional QC Guidelines](https://github.com/villeneuvelab/documentation/blob/master/doc/wiki/data/Freesurfer-Regional-QC-Guidelines.pdf)

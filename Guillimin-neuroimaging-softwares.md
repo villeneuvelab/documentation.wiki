@@ -27,7 +27,7 @@ fi
 
 ## Matlab
 
-Create a `~/matlab/startup.m` file with all the toolboxes you want to install. Matlab will look into this file at each startup.
+In your `HOME`, create a `~/matlab/startup.m` file with all the toolboxes you want to install. Matlab will look into this file at each startup. You can use `nano` to edit the file directly on the cluster.
 
 ```
 mkdir ~/matlab
