@@ -10,7 +10,7 @@ Welcome to the Villeneuve Lab documentation wiki!
 
 ## [Files organization](https://github.com/villeneuvelab/documentation/wiki/Files-organization)
 
-# TEP
+# PET
 
 ## [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
 
