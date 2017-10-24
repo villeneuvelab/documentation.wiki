@@ -14,7 +14,7 @@ Welcome to the Villeneuve Lab documentation wiki!
 
 ## [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
 
-## [Using the pipeline](https://github.com/villeneuvelab/vlpp/blob/master/README.md)
+## [Using the pipeline on `guillimin`](https://github.com/villeneuvelab/documentation/wiki/VLPP-on-guillimin)
 
 # Freesurfer
 
