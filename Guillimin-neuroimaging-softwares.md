@@ -1,6 +1,6 @@
 # Access neuroimaging softwares
 
-When you are logged into guillimin (`ssh -Y username@guillimin.hpc.mcgill.ca`), You can use the `module` function to easily adding or removing directories to your `PATH` environment variable. For the lab, a `VilleneuveLab` module exists. You also need to follow the instructions in the [matlab](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares#matlab) section to correctly setup your environment.
+When you are logged into guillimin (`ssh -Y <your-username>@guillimin.hpc.mcgill.ca`), You can use the `module` function to easily adding or removing directories to your `PATH` environment variable. For the lab, a `VilleneuveLab` module exists. You also need to follow the instructions in the [matlab](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares#matlab) section to correctly setup your environment.
 
 ## Modules
 
@@ -32,6 +32,7 @@ In your `HOME`, create a `~/matlab/startup.m` file with all the toolboxes you wa
 ```
 mkdir ~/matlab
 touch ~/matlab/startup.m
+nano ~/matlab/startup.m
 ```
 
 ### Example for spm
