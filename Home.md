@@ -6,7 +6,7 @@ Welcome to the Villeneuve Lab documentation wiki!
 
 ## [Using SSH keys for authentication](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
 
-## [VNC](https://github.com/villeneuvelab/documentation/wiki/Connect-to-VNC)
+## [Connect to a server with a graphical desktop (VNC)](https://github.com/villeneuvelab/documentation/wiki/Connect-to-a-server-with-a-graphical-desktop)
 
 ## [Files organization](https://github.com/villeneuvelab/documentation/wiki/Files-organization)
 
