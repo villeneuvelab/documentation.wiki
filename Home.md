@@ -4,7 +4,7 @@ Welcome to the Villeneuve Lab documentation wiki!
 
 ## [Neuroimaging on guillimin](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
 
-## [Using ssh keys](https://github.com/villeneuvelab/documentation/wiki/Using-ssh-keys)
+## [Using SSH keys for authentication](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
 
 ## [VNC](https://github.com/villeneuvelab/documentation/wiki/Connect-to-VNC)
 
