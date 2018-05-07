@@ -1,13 +1,20 @@
-# Setup for the first time
+This tutorial explain you how to connect to `guillimin` with a graphical desktop interface.
 
-You need to do these steps only the first time. Go to the next [section](https://github.com/villeneuvelab/documentation/wiki/Connect-to-VNC#setup-a-vnc-session) if you have already done this.
+# Setup of your environment
 
-- Install [VNC client](https://www.realvnc.com/download/vnc/) on your desktop. You only need the `client` and you don't need to install the `server` on your desktop.
-- Log into guillimin as usual, and type `vncserver`. It will ask for a password, create whatever you want (at least 6 characters).
-- Check the connection you have created with `ls .vnc/` 
-- Copy the scripts made by Guillimin people to set up VNC session `cp -a /software/workshop/vnc ~/`
+You need to do the steps in this section only one time. Go to the next [section](https://github.com/villeneuvelab/documentation/wiki/Connect-to-a-server-with-a-graphical-desktop#setup-of-a-vnc-session) if you have already done this.
 
-The first command already created a vncserver, it's better to kill it properly. Type `vncserver -list` to find out the `X DISPLAY #` and then execute `vncserver -kill :?`. You have to replace `?` by the number you found with `vncserver -list`
+### Install VNC client
+
+Install a VNC client on your computer ([Real VNC][realvnc] or [TigerVNC][tigervnc]). During the installation, you only need to install the `client` and you don't need to install the `server`. `client` is the software to be able to connect your computer to another computer. `server` is the software to let another computer connect to your computer, which you don't need in this tutorial.
+
+### VNC init
+ 
+Log into guillimin as usual, and type `vncserver`. It will ask for a password. This password is used to access the virtual desktop you create on the server.
+
+`vncserver`
+
+The command `vncserver` you just type already created a server. You won't need it so you should kill it properly. Type `vncserver -list` to find out the `X DISPLAY #` and then execute `vncserver -kill :?`. You have to replace `?` by the number you found with `vncserver -list`. Most of the time it's `vncserver -kill :1`
 
 Example:
 ```
@@ -29,31 +36,84 @@ X DISPLAY #	PROCESS ID
 
 ```
 
-## Inside `vnc` directory
+### Copy the scripts from the guillimin team
 
-- `vnc/vncserver.sh`: submission script. Starts VNC, sleeps, stops VNC -> modify the time on this script so that your VNC session stays open for as long as you need to finish your jobs :) (default in the guillimin script is 12 hours)
-- `vnc/killSleep.sh`: to stop the job cleanly
+`cp -a /software/workshop/vnc ~/`
 
-# Setup a VNC session
+This copy the scripts made by the guillimin team to setup a VNC sessions. This will create a new `vnc` folder in your home directory.
 
-Log into guillimin as usual and submit the job for your VNC session: `qsub ~/vnc/vncserver.sh`
+# Setup of a VNC session
 
-Wait for your job to be submit with `showq -r -u username`. Your vnc jobs has to be in the running state.
+The goal is to setup a `vncserver` on one of the worker node of the server, create a ssh tunnel from your computer and connect to the worker node with the vnc client.
 
-When your job is in a running state, check which `worker_node` you are using and your port number (`XY`) with `ls -ltr ~/.vnc | tail -n 2`. You have to know this to then set up an SSH tunnel.
+If you login on the server and type `vncserver` directly, a server will be create on a login node. Login nodes are not powerfull and your VNC session will be very slow, so don't do that.
 
-The last line will give you all the information. eg. if you get `hb-2r04-n43:1` then your `worker_node` is `hb-2r04-n43` your port number is `01`
+![vnc-schema][vnc-schema]
 
-Last step is to create the ssh tunnel, replacing `worker_node`, `XY` and `username` by the right info. Do this in a new terminal window on your desktop.
+### setup `vncserver` on one of the worker node
+
+Log into guillimin as usual.
+
+`ssh <your_username>@guillimin.hpc.mcgill.ca`
+
+Submit the script of the guillimin team to setup a VNC session
+
+`qsub ~/vnc/vncserver.sh`
+
+Check the state of your job. Wait for your vnc job to be in the running (R) state.
+
+`showq -r -u <your_username>`
+
+When your job is in a running state, you have to find two data:
+1. `worker_node`: the address of the worker node
+2. `XY`: the port number
+
+#### 1. `worker_node`
+
+It is the `MHOST` column when you run `showq -r -u <your_username>`. In the next example, it is `hb-2r03-n25`
 
 ```
-ssh -L 159XY:worker_node:59XY username@guillimin.hpc.mcgill.ca
+$ showq -r -u <your_username>
+
+active jobs------------------------
+JOBID               S  PAR  EFFIC  XFACTOR  Q  USERNAME    GROUP            MHOST PROCS   REMAINING            STARTTIME
+
+5661495             R  gm-   1.21      1.0 no  <your_username> xxx-111-      hb-2r03-n25    12    11:57:57  Mon May  7 17:21:07
 ```
 
-Open VNC client on your local computer. In the identification at the top enter: `localhost:159XY` (in this example `localhost:15901`). You will put the password you created for your VNC session.
+#### 2. `XY`
 
-Once the authentification worked, simply enter your guillimin credentials (username and password) and you can work on this interface for the time you submitted your VNC job !
+To find this information, list files inside `~/.vnc` folder.
 
-For good practice, if you are done before the time you requested, use the `killSleep.sh` script provided by guillimin to end your session :) 
+```
+$ ls -lrt .vnc/
+total 1152
+-rw-------  1 <your_username> xxx-111-01     8 May  7 16:51 passwd
+-rwxr-xr-x  1 <your_username> xxx-111-01   654 May  7 16:51 xstartup
+-rw-r--r--  1 <your_username> xxx-111-01  4848 May  7 16:52 lg-1r17-n02:1.log
+-rw-r--r--  1 <your_username> xxx-111-01     4 May  7 17:21 hb-2r03-n25:1.pid
+-rw-r--r--  1 <your_username> xxx-111-01  3488 May  7 17:21 hb-2r03-n25:1.log
+```
 
-[More info here](http://www.hpc.mcgill.ca/downloads/user_meetings/McGillHPC-UsersMeeting-VNC-X2Go-XQuartz-20170413.pdf)
+Find the newest line with your worker node, `hb-2r03-n25:1` here. The port is the number after `:`. Here, it is `1` so  the port number `XY` will be `01`.
+
+### SSH tunnel
+
+Now that we have all the information, we can create the connection (SSH tunnel) between your computer and the worker node. **Open a new terminal window on your computer**. Replace `worker_node`, `XY` and `<your_username>` by the right informations.
+
+`ssh -L 159XY:worker_node:59XY <your_username>@guillimin.hpc.mcgill.ca`
+
+### VNC client
+
+Open the VNC client on your computer. In the identification at the top, enter: `localhost:159XY` (in this example `localhost:15901`). It will ask you for a password. This is the one you created in the first section.
+
+Once the authentication worked, simply enter your guillimin credentials (username and password) and you can work on this interface for the time you submitted the VNC job.
+
+For good practice, if you are done before the time you requested, use the `killSleep.sh` script provided by the guillimin team in the `~/vnc` folder to end your session :) 
+
+[More info here][usermeeting-vnc], it begins slide 14.
+
+[realvnc]: https://www.realvnc.com/download/vnc/
+[tigervnc]: http://tigervnc.org/
+[usermeeting-vnc]: http://www.hpc.mcgill.ca/downloads/user_meetings/McGillHPC-UsersMeeting-VNC-X2Go-XQuartz-20170413.pdf
+[vnc-schema]: https://github.com/villeneuvelab/documentation/raw/master/doc/wiki/data/vnc-schema.png

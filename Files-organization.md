@@ -126,4 +126,6 @@ For more information see `guillimin` [documentation][guillimin-doc]: http://www.
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 [guillimin-disk-space]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/87-disk-space
 [bids-specs]: http://bids.neuroimaging.io/#download
-[linux-permissions]: https://assets.digitalocean.com/articles/linux_basics/mode.png
+[linux-permissions]: https://github.com/villeneuvelab/documentation/raw/master/doc/wiki/data/mode.png
+[ressource]: https://assets.digitalocean.com/articles/linux_basics/mode.png
+ 
