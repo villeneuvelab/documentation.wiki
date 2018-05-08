@@ -4,7 +4,7 @@
 
 `guillimin` is the server where the lab is storing and analyzing most of the data. The server is part of the McGill University's centre for High Performance Computing (HPC). [Get started with their documentation][guillimin-doc].
 
-1. [Compute Canada Registration](https://github.com/villeneuvelab/documentation/wiki/ComputeCanada-Registration)
+1. [Compute Canada registration](https://github.com/villeneuvelab/documentation/wiki/ComputeCanada-Registration)
 
 2. [Accessing guillimin][guillimin-access]
 
@@ -34,7 +34,7 @@
 
 1. [Freesurfer Regional QC Guidelines][freesurfer-guideline]
 
-★ Feel free to report any errors/spelling mistakes/typos ★
+★ Feel free to report errors/spelling mistakes/typos ★
 
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 [guillimin-access]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/85-guillimin-access

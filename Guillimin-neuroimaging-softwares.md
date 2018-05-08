@@ -32,7 +32,7 @@ touch ~/matlab/startup.m
 nano ~/matlab/startup.m
 ```
 
-### Example for spm
+### Make spm available in matlab
 
 Content to add to `~/matlab/startup.m` to be able to use spm.
 
