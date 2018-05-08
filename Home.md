@@ -4,19 +4,19 @@
 
 `guillimin` is the server where the lab is storing and analyzing most of the data. The server is part of the McGill University's centre for High Performance Computing (HPC). [Get started with their documentation][guillimin-doc].
 
-1. [Accessing guillimin][guillimin-access]
+1. [Compute Canada Registration](https://github.com/villeneuvelab/documentation/wiki/ComputeCanada-Registration)
 
-2. [Using the function `module` (ComputeCanada documentation)][using-module]
+2. [Accessing guillimin][guillimin-access]
 
-3. [guillimin status][guillimin-status]
+3. [Using the function `module` (ComputeCanada documentation)][using-module]
 
-4. [Using SSH keys for authentication (optional)](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
+4. [guillimin status][guillimin-status]
 
-5. [Future of guillimin](https://github.com/villeneuvelab/documentation/wiki/Future-of-guillimin)
+5. [Using SSH keys for authentication (optional)](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
+
+6. [Future of guillimin](https://github.com/villeneuvelab/documentation/wiki/Future-of-guillimin)
 
 # Working on guillimin's project space 
-
-The project space is over there : `/sf1/project/yai-974-aa`
 
 1. [Neuroimaging on guillimin](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
 
