@@ -12,7 +12,7 @@
 
 ## Working on the project space on `guillimin`
 
-The project space is here : `/sf1/project/yai-974-aa`
+The project space is over there : `/sf1/project/yai-974-aa`
 
 1. [Neuroimaging on guillimin](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
 
@@ -22,13 +22,13 @@ The project space is here : `/sf1/project/yai-974-aa`
 
 # PET
 
-### [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
+1. [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
 
-### [Using the pipeline on `guillimin`](https://github.com/villeneuvelab/documentation/wiki/VLPP-on-guillimin)
+2. [Using the pipeline on `guillimin`](https://github.com/villeneuvelab/documentation/wiki/VLPP-on-guillimin)
 
 # Freesurfer
 
-### [Freesurfer Regional QC Guidelines][freesurfer-guideline]
+1. [Freesurfer Regional QC Guidelines][freesurfer-guideline]
 
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 [guillimin-access]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/85-guillimin-access

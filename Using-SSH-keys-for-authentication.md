@@ -2,4 +2,6 @@ SSH keys serve as a means of identifying yourself to an SSH server using public-
 
 A very good tutorial exists on the scinet wiki (Ontario cluster)
 
+This is completely optional and up to you. 
+
 Follow this link if you want to know more : [SSH keys tutorial](https://wiki.scinet.utoronto.ca/wiki/index.php/Ssh_keys)
