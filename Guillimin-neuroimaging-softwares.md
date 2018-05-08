@@ -19,10 +19,7 @@ To automatically load the default softwares, it is possible to add the following
 
 ```
 module use /sf1/project/yai-974-aa/local/modulefiles
-if [ -z "$BASHRC_READ" ]; then
-    export BASHRC_READ=1
-    module load VilleneuveLab
-fi
+module load VilleneuveLab
 ```
 
 ## Matlab
