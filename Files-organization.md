@@ -50,27 +50,28 @@ Quickly, here is an example of BIDS dataset:
 
 ## local
 
-This directory contains software installed for the Villeneuve laboratory.
+This directory contains softwares installed for the Villeneuve laboratory.
 
 To automatically load the default software, add these lines to your `~/.bashrc` file. This file is loaded each time you connect to guillimin.
 
 ```
 module use /sf1/project/yai-974-aa/local/modulefiles
-if [ -z "$BASHRC_READ" ]; then
-    export BASHRC_READ=1
-    module load VilleneuveLab
-fi
+module load VilleneuveLab
 ```
 
 See `module help VilleneuveLab` to print default loaded modules.
 
 See `module avail` to print exhaustive list of softwares available on `guillimin`
 
+[Using the function module (ComputeCanada documentation)](https://docs.computecanada.ca/wiki/Utiliser_des_modules/en)
+
 #### Matlab
 
 Create a `~/matlab/startup.m` file with all the toolboxes you want to install. Matlab will look into this file at each startup.
 
 ##### Example for spm
+
+Content of `~/matlab/startup.m` to automatically load spm12 from the local directory :
 
 ```
 spmpath='/sf1/project/yai-974-aa/local/matlab_tb/spm/v12';
@@ -86,19 +87,19 @@ Several versions of spm are installed on guillimin. Please have a look into this
 
 Each user gets his own directory to perform their research. Some space restriction will be set in the future internally at the lab.
 
-You can check [guillimin policy][guillimin-disk-space] (http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/87-disk-space) for disk space. For your home and scratch file directories, please use the command `myquota`.  For the Villeneuve LAb project directory, please use the command `prquota`.
+You can check [guillimin policy][guillimin-disk-space] for disk space. For your home and scratch file directories, please use the command `myquota`.  For the Villeneuve Lab project directory, please use the command `prquota`.
 
 #### Recommandations
 
 - if possible, your directory is your login on guillimin
 - make sure your directory is under Villeneuve Lab group
   - `chgrp -R yai-974-01 <your-user-directory>`
-- make sure each sub-directory will be create under this group
+- make sure each file and sub-directory will be create under this group
   - `chmod g+s <your-user-directory>`
 
 ## projects
 
-When several users work on a project, it could be usefull to work in the same place. You can created a directory for each project and manage permissions.
+When several users work on a project, You can created a directory for each project and manage permissions.
 
 - To check the permissions of your directory
   - `ls -l` or `getfacl <your-project-directory>`
@@ -108,7 +109,7 @@ When several users work on a project, it could be usefull to work in the same pl
 - It's possible to add access to a specific user only
   - `setfacl -m u:<user-login>:rwx <your-project-directory>`
 
-Here is a chart to remind you how linux permissions work.
+[Tutorial on linux permissions](https://github.com/villeneuvelab/documentation/wiki/Linux-permissions), here is a chart to remind you how linux permissions work.
 
 ![linux-permissions][linux-permissions]
 
@@ -118,10 +119,6 @@ Here is a chart to remind you how linux permissions work.
   - `chgrp -R yai-974-01 <your-project-directory>`
 - make sure each sub-directory will be created under this group
   - `chmod g+s <your-project-directory>`
-
-## Misc
-
-For more information see `guillimin` [documentation][guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 [guillimin-disk-space]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/87-disk-space
