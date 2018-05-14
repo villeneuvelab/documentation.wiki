@@ -6,7 +6,7 @@
 
 1. [Compute Canada registration](https://github.com/villeneuvelab/documentation/wiki/ComputeCanada-Registration)
 
-2. [Accessing guillimin][guillimin-access]
+2. [Accessing guillimin (McGill HPC Documentation)][guillimin-access]
 
 3. [Using the function `module` (ComputeCanada documentation)][using-module]
 

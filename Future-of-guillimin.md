@@ -14,7 +14,7 @@ module load VilleneuveLab-future
 
 **VilleneuveLab-future is on development**
 
-If you have some time, please test and report bugs !
+If you have time, please test and report bugs !
 
 ## Known issues
 
