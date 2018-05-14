@@ -48,13 +48,4 @@ Several versions of spm are installed on guillimin. Have a look into this direct
 
 # Default softwares in VilleneuveLab module
 
-- ANTs: 2.1.0
-- freesurfer: 5.3.0
-- fsl: 5.0.9
-- ITK: 4.11.0
-- matlab: R2016b (TAH McGill licenses)
-- miniconda: 4.3
-- mricron: 20121227
-- niak
-- PETPVC: 1.1.0
-- vlpp (VilleneuveLab Pet Pipeline)
+`module help VilleneuveLab`

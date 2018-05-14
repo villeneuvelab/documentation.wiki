@@ -8,23 +8,25 @@
 
 2. [Accessing guillimin (McGill HPC Documentation)][guillimin-access]
 
-3. [Using the function `module` (ComputeCanada documentation)][using-module]
+3. [guillimin status][guillimin-status]
 
-4. [guillimin status][guillimin-status]
+4. [Using SSH keys for authentication (optional)](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
 
-5. [Using SSH keys for authentication (optional)](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
-
-6. [Linux permissions](https://github.com/villeneuvelab/documentation/wiki/Linux-permissions)
-
-7. [Future of guillimin](https://github.com/villeneuvelab/documentation/wiki/Future-of-guillimin)
-
-# Working on guillimin's project space 
+# Working on the project space 
 
 1. [Neuroimaging on guillimin](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares)
 
-2. [Connect to a server with a graphical desktop (VNC)](https://github.com/villeneuvelab/documentation/wiki/Connect-to-a-server-with-a-graphical-desktop)
+2. [Files organization](https://github.com/villeneuvelab/documentation/wiki/Files-organization)
 
-3. [Files organization](https://github.com/villeneuvelab/documentation/wiki/Files-organization)
+3. [Future of guillimin](https://github.com/villeneuvelab/documentation/wiki/Future-of-guillimin)
+
+## Linux
+
+1. [Connect to a server with a graphical desktop (VNC)](https://github.com/villeneuvelab/documentation/wiki/Connect-to-a-server-with-a-graphical-desktop)
+
+2. [Using the function `module` (ComputeCanada documentation)][using-module]
+
+3. [Linux permissions](https://github.com/villeneuvelab/documentation/wiki/Linux-permissions)
 
 ## PET
 
