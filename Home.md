@@ -14,7 +14,9 @@
 
 5. [Using SSH keys for authentication (optional)](https://github.com/villeneuvelab/documentation/wiki/Using-SSH-keys-for-authentication)
 
-6. [Future of guillimin](https://github.com/villeneuvelab/documentation/wiki/Future-of-guillimin)
+6. [Linux permissions](https://github.com/villeneuvelab/documentation/wiki/Linux-permissions)
+
+7. [Future of guillimin](https://github.com/villeneuvelab/documentation/wiki/Future-of-guillimin)
 
 # Working on guillimin's project space 
 
