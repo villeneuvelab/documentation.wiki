@@ -1,19 +1,16 @@
 ## Setting up you environment
 
-The pipeline and its dependencies are already installed on `guillimin`. To be able to use it, you have to setup your environment correctly. Please, follow the instructions in the  **_Modules_** and **_Matlab_** sections of [this page][guillimin-softs]
+The pipeline and its dependencies are already installed on `guillimin`. To be able to use it, you have to setup your environment. Please, follow the instructions in the  **_Modules_** and **_Matlab_** sections of [this page][guillimin-softs]
 
 Do not forget to do the **_Example for spm_** section to have access to **SPM12**.
 
-## Launch with several participants
+## Pipeline usage
 
-You need to create a new directory in wich you will run all the commands for the processing, for example:
+See the [README.md][vlpp-readme] on how to launch the pipeline outside of a job scheduler. You will probably want to submit the pipeline on the guillimin scheduler, we'll see that in a few moments
 
-```
-mkdir pet_processing
-cd pet_processing
-```
+## `vlpp-batch`
 
-In this example, we suppose that your data have this structure:
+The tool `vlpp-batch` helps you build scripts to submit to the guillimin scheduler automatically. The tool needs to know where is your data on the cluster. In this example, we suppose that your data is organized with this structure:
 
 ```
 /path
@@ -28,102 +25,74 @@ In this example, we suppose that your data have this structure:
       |--NAV_subject_01_20170315_1126.mnc
 ```
 
-#### Configuration file
-
-You need to create a config.cfg inside a `code` directory and edit this file to indicate the dataset name.
+Create a new directory in which you will run all the commands for the processing, for example:
 
 ```
-mkdir code
-touch code/config.cfg
-nano code/config.cfg
-```
-
-```
-dataset = "PAD"
-```
-
-If you want to change the [default parameters][vlpp-default], add the information inside this file. Example:
-
-```
-dataset = "DIAN"
-pet2anat {
-    pet {
-        fwhm = 5
-        mask = "gmwm"
-    }
-    centiloid {
-        fwhm = 5
-        mask = null
-    }
-}
+cd <your-user-directory>
+mkdir pet_processing
+cd pet_processing
 ```
 
 #### Participants file
 
-With the kind of structure (describe above) you have to create a `participants.tsv` file with at least 3 columns. A tsv (tabulation-separated values) file is the same as a csv file but tabulation is used to separated data.
+With this kind of structure, you have to create a `participants.tsv` file with at least 3 columns. A tsv (tabulation-separated values) file is the same as a csv file but tabulation is used to separated data.
 
 | participant_id | fs_dir | pet_dir |
 | --- | --- | --- |
 | s00 | subject_00_type1 | subject_00_20170308 |
 | s01 | subject_01_type1 | subject_01_20170315 |
 
-If participants have session, it is possible to add a `session_id` column.
+With `participants.tsv` created, submit your jobs to the scheduler. The tool creates batch files in the `code` directory and submit them.
 
-## `vlpp-batch`
+`vlpp-batch -f /path/freesurfer -p /other_path/pet -t participants.tsv --submit`
 
-The tool `vlpp-batch` is a helper for submitting the pipeline through `qsub`.
-
-```
-usage: vlpp-batch [-h] [-p PET_DIR] [-f FS_DIR] -t TSV [-r RAPID]
-                  [-w WALLTIME] [--pet_pattern PET_PATTERN] [-m MODE] [--dry]
-
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -p PET_DIR, --pet_dir PET_DIR
-                        Base directory for all of your PET data
-  -f FS_DIR, --fs_dir FS_DIR
-                        Base directory for all of your freesurfer data
-  -t TSV, --tsv TSV     A tsv file describing your participants
-  -r RAPID, --rapid RAPID
-                        Your RAPid number on guillimin
-  -w WALLTIME, --walltime WALLTIME
-                        Set walltime
-  --pet_pattern PET_PATTERN
-                        Set pattern to match pet file
-  -m MODE, --mode MODE  How to search for pet data: dian, pad
-  --submit              Submit the qsub scripts
-
-```
-
-With the data structure of the example, here is how to launch vlpp-batch:
-
-`vlpp-batch -f /path/freesurfer -p /other_path/pet -t participants.tsv`
-
-This will create qsub scripts inside the code directory. You can submit them directly with the `--submit` option but it is best practice to review them before.
+It is best practice to launch `vlpp-batch` without the `--submit` option and review the batch files. After review, launch the line with the `--submit` option.
 
 You can check the status of your jobs with `qstat -u <your-username>`. See [this page][guillimin-job] to know more.
 
-#### For known dataset
+#### Configuration file
 
-For PAD and DIAN dataset, base freesurfer and PET directories are already known. You can simply launch vlpp-batch like this:
+If you want to change the default parameter of the pipeline, create a `config.cfg` file inside the `code` directory and edit this file with your parameters. Read the [default parameters file][vlpp-default] to understand the parameters of the pipeline.
 
 ```
-vlpp-batch -t participants.tsv -m pad
-or
-vlpp-batch -t participants.tsv -m pad --submit
+mkdir code
+touch code/config.cfg
 ```
+
+For example, if you want to change the smoothing kernel to 8mm instead of the default 6mm, here is the content of
+`code/config.cfg` you should have :
+
+```
+pet2anat {
+    pet {
+        fwhm = 8
+    }
+}
+```
+
+#### Example with PAD dataset
+
+Content of `code/config.cfg`
+
+```
+dataset = "PAD"
+```
+
+If you are working with the PAD dataset, base freesurfer and PET directories are already known. You still need to create `participants.tsv` but launching `vlpp-batch` is much simpler.
+
+`vlpp-batch -m pad -t participants.tsv --submit`
 
 ## `vlpp-qa`
 
-When all the subjects are processed, launch this script from the same directory to produce Quality Assessment dashboards.
+When all the subjects are processed, launch this script from the same directory to produce Quality Assessment dashboards. Open `qa/registration_T1w.html` with firefox or chrome.
 
 ## `vlpp-extract-stats`
 
-When all the subjects are processed, launch this script from the same directory to extract the means into one convenient file. It will be located inside the `stats` directory.
+When all the subjects are processed, launch this script from the same directory to extract the means of all of your subjects into one convenient file. It will be located inside the `stats` directory.
 
-`vlpp-extract-stats`
+For example, `group_time-4070_space-anat_ref-cerebellumCortex_suvr.tsv` contains the SUVR means (cerebellum cortex as a reference) of each freesurfer and pibindex ROIs of all your subjects in the native space.
 
+[vlpp-readme]: https://github.com/villeneuvelab/vlpp/blob/master/README.md
 [guillimin-job]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/91-guillimin-job-submit#h1-job-management-commands
 [guillimin-softs]: https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares
 [vlpp-default]: https://github.com/villeneuvelab/vlpp/blob/master/config/default.config
