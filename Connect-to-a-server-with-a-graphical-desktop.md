@@ -103,6 +103,12 @@ Now that we have all the information, we can create the connection (SSH tunnel) 
 
 `ssh -L 159XY:worker_node:59XY <your_username>@guillimin.hpc.mcgill.ca`
 
+### Helper script
+
+`vl_vnc_tunnel_command`
+
+Run this script after the `qsub` command. When the vncserver is running it will output the ssh tunnel command. It won't work correctly if you open several vnc sessions at the same time.
+
 ### VNC client
 
 Open the VNC client on your computer. In the identification at the top, enter: `localhost:159XY` (in this example `localhost:15901`). It will ask you for a password. This is the one you created in the first section.
