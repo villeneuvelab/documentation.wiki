@@ -4,12 +4,13 @@ It's already possible to test the software stack of the future servers with :
 
 `source /software/soft.computecanada.ca.sh`
 
-You can test all the Villeneuve Lab neuroimaging softwares with
+You can test all the Villeneuve Lab neuroimaging softwares on the new Huawei nodes with
 
 ```
 source /software/soft.computecanada.ca.sh
-module use /sf1/project/yai-974-aa/local/modulefiles
-module load VilleneuveLab-future
+export QUARANTINE_DIR="/sf1/project/yai-974-aa/quarantine"
+module use ${QUARANTINE_DIR}/modulefiles
+module load VilleneuveLab
 ```
 
 **VilleneuveLab-future is on development**
