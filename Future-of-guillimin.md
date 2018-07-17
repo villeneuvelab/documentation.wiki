@@ -8,14 +8,10 @@ You can test all the Villeneuve Lab neuroimaging softwares on the new Huawei nod
 
 ```
 source /software/soft.computecanada.ca.sh
-export QUARANTINE_DIR="/sf1/project/yai-974-aa/quarantine"
-module use ${QUARANTINE_DIR}/modulefiles
+export VL_QUARANTINE_DIR="/sf1/project/yai-974-aa/quarantine"
+module use ${VL_QUARANTINE_DIR}/modulefiles
 module load VilleneuveLab
 ```
-
-**VilleneuveLab-future is on development**
-
-If you have time, please test and report bugs !
 
 ## Known issues
 
