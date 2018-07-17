@@ -26,6 +26,7 @@ ssh address: `guillimin-p3.calculquebec.ca`
 Each time you connect to the server, type these lines:
 
 ```
+source /software/soft.computecanada.ca.sh
 export VL_QUARANTINE_DIR="/sf1/project/yai-974-aa/quarantine"
 module use ${VL_QUARANTINE_DIR}/modulefiles
 module load VilleneuveLab
@@ -38,7 +39,7 @@ To automatically load the default softwares, it is possible to add the following
 ```
 if [ -z "$BASHRC_READ" ]; then
    export BASHRC_READ=1
-   # Place any module commands here
+   # Place the previous commands here
 fi
 ```
 
