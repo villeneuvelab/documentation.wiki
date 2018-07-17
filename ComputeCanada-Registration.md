@@ -4,11 +4,8 @@
 
 ![cc-consortium][cc-consortium]
 
-3. Activate your access to guillimin in the `My account` section of the [Calcul Québec Portail][calculquebec].
-
-![guillimin-access][guillimin-access]
+3. Go to [Calcul Québec Portail][calculquebec] and activate your access to guillimin in the `My account` section.
 
 [ccdb]: https://ccdb.computecanada.ca/
 [calculquebec]: https://portail.calculquebec.ca/
 [cc-consortium]: https://raw.githubusercontent.com/villeneuvelab/documentation/master/doc/wiki/data/cc-consortium.png
-[guillimin-access]: https://raw.githubusercontent.com/villeneuvelab/documentation/master/doc/wiki/data/guillimin-access.png
