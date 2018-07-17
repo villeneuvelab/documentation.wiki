@@ -1,8 +1,14 @@
 # Access neuroimaging softwares
 
-When you are logged into guillimin (`ssh -Y <your-username>@guillimin.hpc.mcgill.ca`), You can use the `module` function to easily adding or removing directories to your `PATH` environment variable. For the lab, a `VilleneuveLab` module exists. You also need to follow the instructions in the [matlab](https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares#matlab) section to correctly setup your environment.
+When you are logged into guillimin, you can use the `module` function to easily adding or removing directories to your `PATH` environment variable. This means you'll have access to softwares already installed on the server.
 
-## Modules
+["Using modules", Compute Canada documentation][modules-doc]
+
+Note : matlab toolboxes are now loaded through `module`. You still can load toolboxes through `~/matlab/startup.m` but it will take over the module configuration.
+
+## guillimin
+
+ssh address : `guillimin.calculquebec.ca`
 
 Each time you connect to the server, type these lines:
 
@@ -11,41 +17,33 @@ module use /sf1/project/yai-974-aa/local/modulefiles
 module load VilleneuveLab
 ```
 
-You can see which modules are loaded with `module list`
+## guillimin-p3
+
+This is the new server of the lab.
+
+ssh address: `guillimin-p3.calculquebec.ca`
+
+Each time you connect to the server, type these lines:
+
+```
+export VL_QUARANTINE_DIR="/sf1/project/yai-974-aa/quarantine"
+module use ${VL_QUARANTINE_DIR}/modulefiles
+module load VilleneuveLab
+```
 
 #### Optional
 
 To automatically load the default softwares, it is possible to add the following lines at the end of your `~/.bashrc` file. This file is loaded each time you connect to guillimin.
 
 ```
-module use /sf1/project/yai-974-aa/local/modulefiles
-module load VilleneuveLab
+if [ -z "$BASHRC_READ" ]; then
+   export BASHRC_READ=1
+   # Place any module commands here
+fi
 ```
-
-## Matlab
-
-In your `HOME`, create a `~/matlab/startup.m` file with all the toolboxes you want to install. Matlab will look into this file at each startup. You can use `nano` to edit the file directly on the cluster.
-
-```
-mkdir ~/matlab
-touch ~/matlab/startup.m
-nano ~/matlab/startup.m
-```
-
-### Make spm available in matlab
-
-Content to add to `~/matlab/startup.m` to be able to use spm.
-
-```
-spmpath='/sf1/project/yai-974-aa/local/matlab_tb/spm/v12';
-if (exist(spmpath) == 7)
-    addpath(spmpath);
-end
-clear spmpath;
-```
-
-Several versions of spm are installed on guillimin. Have a look into this directory to know more: `/sf1/project/yai-974-aa/local/matlab_tb/spm`
 
 # Default softwares in VilleneuveLab module
 
 `module help VilleneuveLab`
+
+[modules-doc]: https://docs.computecanada.ca/wiki/Utiliser_des_modules/en
