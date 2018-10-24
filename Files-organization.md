@@ -109,9 +109,9 @@ When several users work on a project, You can created a directory for each proje
 - It's possible to add access to a specific user only
   - `setfacl -m u:<user-login>:rwx <your-project-directory>`
 
-[Tutorial on linux permissions](https://github.com/villeneuvelab/documentation/wiki/Linux-permissions), here is a chart to remind you how linux permissions work.
+[Tutorial on linux permissions](./Linux-permissions), here is a chart to remind you how linux permissions work.
 
-![linux-permissions][linux-permissions]
+![linux-permissions](./data/mode.png)
 
 #### Recommandations
 
@@ -123,6 +123,4 @@ When several users work on a project, You can created a directory for each proje
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 [guillimin-disk-space]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/87-disk-space
 [bids-specs]: http://bids.neuroimaging.io/#download
-[linux-permissions]: https://github.com/villeneuvelab/documentation/raw/master/doc/wiki/data/mode.png
 [ressource]: https://assets.digitalocean.com/articles/linux_basics/mode.png
- 
