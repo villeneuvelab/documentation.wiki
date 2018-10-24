@@ -1,7 +1,6 @@
 ## Setting up you environment
 
-The pipeline and its dependencies are already installed on `guillimin`. To be able to use it, you have to setup your environment. Please, follow the instructions in the  **_Modules_** and **_Matlab_** sections of [this page][guillimin-softs]
-
+The pipeline and its dependencies are already installed on `guillimin`. To be able to use it, you have to setup your environment. Please, follow the instructions in the  **_Modules_** and **_Matlab_** sections of [this page](./Guillimin-neuroimaging-softwares)
 Do not forget to do the **_Example for spm_** section to have access to **SPM12**.
 
 ## Pipeline usage
@@ -94,5 +93,4 @@ For example, `group_time-4070_space-anat_ref-cerebellumCortex_suvr.tsv` contains
 
 [vlpp-readme]: https://github.com/villeneuvelab/vlpp/blob/master/README.md
 [guillimin-job]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/91-guillimin-job-submit#h1-job-management-commands
-[guillimin-softs]: https://github.com/villeneuvelab/documentation/wiki/Guillimin-neuroimaging-softwares
 [vlpp-default]: https://github.com/villeneuvelab/vlpp/blob/master/config/default.config
