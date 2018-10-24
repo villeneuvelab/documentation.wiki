@@ -2,7 +2,7 @@ This tutorial explain you how to connect to `guillimin` with a graphical desktop
 
 # Setup of your environment
 
-You need to do the steps in this section only one time. Go to the next [section](https://github.com/villeneuvelab/documentation/wiki/Connect-to-a-server-with-a-graphical-desktop#setup-of-a-vnc-session) if you have already done this.
+You need to do the steps in this section only one time. Go to the next [section](./Connect-to-a-server-with-a-graphical-desktop#setup-of-a-vnc-session) if you have already done this.
 
 ### Install VNC client
 
@@ -48,7 +48,7 @@ The goal is to setup a `vncserver` on one of the worker node of the server, crea
 
 If you login on the server and type `vncserver` directly, a server will be create on a login node. Login nodes are not powerfull and your VNC session will be very slow, so don't do that.
 
-![vnc-schema][vnc-schema]
+![vnc-schema](./data/vnc-schema.png)
 
 ### setup `vncserver` on one of the worker node
 
@@ -122,4 +122,3 @@ For good practice, if you are done before the time you requested, use the `killS
 [realvnc]: https://www.realvnc.com/download/vnc/
 [tigervnc]: http://tigervnc.org/
 [usermeeting-vnc]: http://www.hpc.mcgill.ca/downloads/user_meetings/McGillHPC-UsersMeeting-VNC-X2Go-XQuartz-20170413.pdf
-[vnc-schema]: https://github.com/villeneuvelab/documentation/raw/master/doc/wiki/data/vnc-schema.png
