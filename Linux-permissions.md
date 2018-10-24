@@ -4,7 +4,7 @@ Permissions specify what a particular person may or may not do with respect to a
 
 A chart to remember how linux permissions work.
 
-![linux-permissions][linux-permissions]
+![linux-permissions](./data/mode.png)
 
 ## Note on the creation of new file and directory
 
@@ -13,4 +13,3 @@ A chart to remember how linux permissions work.
 When using `chmod`, setting directories `g+s` makes all new files and directories created in said directory have their group set to the directory's group. This is especially useful for the project space of the laboratory to make sure files stay set to the laboratory's group
 
 [tutorial-permissions]: https://ryanstutorials.net/linuxtutorial/permissions.php
-[linux-permissions]: https://github.com/villeneuvelab/documentation/raw/master/doc/wiki/data/mode.png
