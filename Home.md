@@ -36,9 +36,9 @@
 
 ## Freesurfer
 
-1. [Freesurfer Regional QC Guidelines](./data/Freesurfer-Regional-QC-Guidelines.pdf)
+1. [Freesurfer Regional QC Guidelines](./data/Freesurfer-Regional-QC-Guidelines.pdf) (PDF)
 
-★ Feel free to report errors/spelling mistakes/typos ★
+★ Feel free to report errors/typos/dead link ★
 
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
 [guillimin-access]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/85-guillimin-access

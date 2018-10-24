@@ -2,10 +2,9 @@
 
 2. When you receive a confirmation email. Log again and ask an account to the Calcul Québec consortium and follow the instructions.
 
-![cc-consortium][cc-consortium]
+![cc-consortium](./data/cc-consortium.png)
 
 3. Go to [Calcul Québec Portail][calculquebec] and activate your access to guillimin in the `My account` section.
 
 [ccdb]: https://ccdb.computecanada.ca/
 [calculquebec]: https://portail.calculquebec.ca/
-[cc-consortium]: https://raw.githubusercontent.com/villeneuvelab/documentation/master/doc/wiki/data/cc-consortium.png
