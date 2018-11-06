@@ -1,12 +1,12 @@
 ### *Welcome to the Villeneuve Lab wiki!*
 
-# guillimin
+# Villeneuve Lab cluster
 
-`guillimin` is the server where the lab is storing and analyzing most of the data. The server is part of the McGill University's centre for High Performance Computing (HPC). [Get started with their documentation][guillimin-doc].
+The lab cluster is part of `guillimin`  and this is where the lab is storing and analyzing most of the data. `guillimin` is part of the McGill University's centre for High Performance Computing (HPC). [Get started with their documentation][guillimin-doc].
 
 1. [Compute Canada registration](./ComputeCanada-Registration)
 
-2. [Accessing guillimin (McGill HPC Documentation)][guillimin-access]
+2. [Cluster Description and Access](./Cluster-Description)
 
 3. [guillimin status][guillimin-status]
 
@@ -41,6 +41,5 @@
 ★ Feel free to report errors/typos/dead link ★
 
 [guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
-[guillimin-access]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/85-guillimin-access
 [guillimin-status]: http://www.hpc.mcgill.ca/index.php/guillimin-status
 [using-module]: https://docs.computecanada.ca/wiki/Utiliser_des_modules/en
