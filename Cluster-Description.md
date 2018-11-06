@@ -4,7 +4,7 @@ The cluster has seven Huawei nodes :
 - five worker nodes
 - one visualization login node
 
-You can access the login nodes with : `ssh <username>@<login node adress>`
+You can access the login nodes with : `ssh <username>@<login node address>`
 
 More information about access through ssh : [Accessing guillimin (McGill HPC Documentation)][guillimin-access]
 
@@ -16,7 +16,7 @@ The login node is accessible at : `guillimin-p3.calculquebec.ca`
 
 Specification of the worker nodes :
 
-| adress | mem | core | mem/core |
+| address | mem | core | mem/core |
 | --- | --- | --- | --- |
 | hw-3r03-n21 | 128G total | 32 cores | 4 GB/core |
 | hw-3r03-n22 | 128G total | 32 cores | 4 GB/core |

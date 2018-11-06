@@ -1,25 +1,14 @@
 # Access neuroimaging softwares
 
-When you are logged into guillimin, you can use the `module` function to easily adding or removing directories to your `PATH` environment variable. This means you'll have access to softwares already installed on the server.
+When you are logged into the lab cluster, you can use the `module` function to easily access softwares already installed on the server.
 
 ["Using modules", Compute Canada documentation][modules-doc]
 
-Note : matlab toolboxes are now loaded through `module`. You still can load toolboxes through `~/matlab/startup.m` but it will take over the module configuration.
+## Login node : guillimin-p3
 
-## guillimin
+**Note : matlab toolboxes are now loaded through `module`. You should rename `~/matlab/startup.m` to `~/matlab/startup.m.backup` to avoid compatibility issues.**
 
-ssh address : `guillimin.calculquebec.ca`
-
-Each time you connect to the server, type these lines:
-
-```
-module use /sf1/project/yai-974-aa/local/modulefiles
-module load VilleneuveLab
-```
-
-## guillimin-p3
-
-This is the new server of the lab.
+This is the new cluster of the lab ([See description](./Cluster-Description))
 
 ssh address: `guillimin-p3.calculquebec.ca`
 
@@ -32,7 +21,9 @@ module use ${VL_QUARANTINE_DIR}/modulefiles
 module load VilleneuveLab
 ```
 
-#### Optional
+When beluga will be online (~January 2019), you'll need to remove the first line
+
+### Optional
 
 To automatically load the default softwares, it is possible to add the following lines at the end of your `~/.bashrc` file. This file is loaded each time you connect to guillimin.
 
@@ -43,8 +34,45 @@ if [ -z "$BASHRC_READ" ]; then
 fi
 ```
 
-# Default softwares in VilleneuveLab module
+**Due to an issue within `/software/soft.computecanada.ca.sh` this will break the loading if you use `tmux`. Just comment the export line if you use `tmux`. This will be fixed when beluga comes online**
 
-`module help VilleneuveLab`
+## Visualization login node
+
+ssh address : `guillimin1.calculquebec.ca`
+
+From this node, you can launch the vncserver with `vl_vncserver`
+
+```
+$ vl_vncserver -h
+
+Script to use on the visualization login node of the Villeneuve Lab
+ -1- Launch this script from the visualization login node
+ -2- Create the ssh tunnel from your local computer
+ -3- Open RealVNC / TigerVNC from your local computer
+
+Usage: vl_vncserver -t <time limit in hour(s)>
+```
+
+You should have a file `~/.vnc/xstartup` with this content :
+
+```
+#!/bin/sh
+[ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
+xsetroot -solid grey
+/usr/bin/mate-session &
+```
+
+## Old login node : guillimin
+
+**This way to proceed is deprecated and will be deactivate when beluga comes online**
+
+ssh address : `guillimin.calculquebec.ca`
+
+Each time you connect to the server, type these lines:
+
+```
+module use /sf1/project/yai-974-aa/local/modulefiles
+module load VilleneuveLab
+```
 
 [modules-doc]: https://docs.computecanada.ca/wiki/Utiliser_des_modules/en
