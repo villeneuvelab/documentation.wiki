@@ -1,18 +1,16 @@
 # Access neuroimaging softwares
 
-When you are logged into the lab cluster, you can use the `module` function to easily access softwares already installed on the server.
+When you are logged into the lab cluster, you can use the `module` function to easily access softwares already installed.
 
-["Using modules", Compute Canada documentation][modules-doc]
+How to use `module` : [Compute Canada documentation][modules-doc]
 
 ## Login node : guillimin-p3
 
 **Note : matlab toolboxes are now loaded through `module`. You should rename `~/matlab/startup.m` to `~/matlab/startup.m.backup` to avoid compatibility issues.**
 
-This is the new cluster of the lab ([See description](./Cluster-Description))
-
 ssh address: `guillimin-p3.calculquebec.ca`
 
-Each time you connect to the server, type these lines:
+Each time you connect to the server, type these lines to load the `VilleneuveLab` module. This module contain a series of default softwares.
 
 ```
 source /software/soft.computecanada.ca.sh
@@ -34,7 +32,7 @@ if [ -z "$BASHRC_READ" ]; then
 fi
 ```
 
-**Due to an issue within `/software/soft.computecanada.ca.sh` this will break the loading if you use `tmux`. Just comment the export line if you use `tmux`. This will be fixed when beluga comes online**
+**Due to an issue within `/software/soft.computecanada.ca.sh` this will break the loading if you use `tmux` or the VNC server. Just comment the line `export BASHRC_READ=1`. This will be fixed when beluga comes online**
 
 ## Visualization login node
 
@@ -61,6 +59,8 @@ You should have a file `~/.vnc/xstartup` with this content :
 xsetroot -solid grey
 /usr/bin/mate-session &
 ```
+
+You can check the vncserver already running with `vncserver -list`
 
 ## Old login node : guillimin
 

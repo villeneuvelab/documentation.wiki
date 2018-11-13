@@ -1,7 +1,7 @@
 ## Main directories
 
 - `dataset`: Sets of neuroimaging and/or behavioural data
-- `local`: Software directory
+- `quarantine`: Softwares directory
 - `users`: Users directory
 - `projects`: Shared directory for multi-users projects
 
@@ -48,50 +48,31 @@ Quickly, here is an example of BIDS dataset:
   - participants.tsv  > participants informations
 ```
 
-## local
+## quarantine
 
 This directory contains softwares installed for the Villeneuve laboratory.
 
-To automatically load the default software, add these lines to your `~/.bashrc` file. This file is loaded each time you connect to guillimin.
-
-```
-module use /sf1/project/yai-974-aa/local/modulefiles
-module load VilleneuveLab
-```
-
-See `module help VilleneuveLab` to print default loaded modules.
+To automatically load the default softwares, see [Here](./Neuroimaging-softwares)
 
 See `module avail` to print exhaustive list of softwares available on `guillimin`
 
-[Using the function module (ComputeCanada documentation)](https://docs.computecanada.ca/wiki/Utiliser_des_modules/en)
+Using the function module : [ComputeCanada documentation][CC-modules]
 
 #### Matlab
 
-Create a `~/matlab/startup.m` file with all the toolboxes you want to install. Matlab will look into this file at each startup.
-
-##### Example for spm
-
-Content of `~/matlab/startup.m` to automatically load spm12 from the local directory :
-
-```
-spmpath='/sf1/project/yai-974-aa/local/matlab_tb/spm/v12';
-if (exist(spmpath) == 7)
-    addpath(spmpath);
-end
-clear spmpath;
-```
-
-Several versions of spm are installed on guillimin. Please have a look into this directory: `/sf1/project/yai-974-aa/local/matlab_tb/spm`
+Several versions of matlab & spm are installed. Please have a look with the commands `module avail <software_name>` or `module spider <software_name>`
 
 ## users
 
 Each user gets his own directory to perform their research. Some space restriction will be set in the future internally at the lab.
 
-You can check [guillimin policy][guillimin-disk-space] for disk space. For your home and scratch file directories, please use the command `myquota`.  For the Villeneuve Lab project directory, please use the command `prquota`.
+You can check [disk space policy][mcgillHPC-disk-space]. For your home and scratch file directories, please use the command `myquota`.  For the Villeneuve Lab project directory, please use the command `prquota`.
+
+**`myquota` and `prquota` are not available within `/software/soft.computecanada.ca.sh`. This will be fixed when beluga comes online**
 
 #### Recommandations
 
-- if possible, your directory is your login on guillimin
+- your directory should be your login on Compute Canada
 - make sure your directory is under Villeneuve Lab group
   - `chgrp -R yai-974-01 <your-user-directory>`
 - make sure each file and sub-directory will be create under this group
@@ -120,7 +101,7 @@ When several users work on a project, You can created a directory for each proje
 - make sure each sub-directory will be created under this group
   - `chmod g+s <your-project-directory>`
 
-[guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
-[guillimin-disk-space]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/87-disk-space
 [bids-specs]: http://bids.neuroimaging.io/#download
-[ressource]: https://assets.digitalocean.com/articles/linux_basics/mode.png
+[CC-modules]: https://docs.computecanada.ca/wiki/Utiliser_des_modules/en
+[mcgillHPC-disk-space]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/87-disk-space
+

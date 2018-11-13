@@ -1,7 +1,6 @@
 ## Setting up you environment
 
-The pipeline and its dependencies are already installed on `guillimin`. To be able to use it, you have to setup your environment. Please, follow the instructions in the  **_Modules_** and **_Matlab_** sections of [this page](./Guillimin-neuroimaging-softwares)
-Do not forget to do the **_Example for spm_** section to have access to **SPM12**.
+Please, follow the instructions from [this page](./Neuroimaging-softwares)
 
 ## Pipeline usage
 
@@ -47,7 +46,7 @@ With `participants.tsv` created, submit your jobs to the scheduler. The tool cre
 
 It is best practice to launch `vlpp-batch` without the `--submit` option and review the batch files. After review, launch the line with the `--submit` option.
 
-You can check the status of your jobs with `qstat -u <your-username>`. See [this page][guillimin-job] to know more.
+You can check the status of your jobs with `qstat -u <your-username>`. See [this page][mcgillHPC-job] to know more.
 
 #### Configuration file
 
@@ -92,5 +91,5 @@ When all the subjects are processed, launch this script from the same directory 
 For example, `group_time-4070_space-anat_ref-cerebellumCortex_suvr.tsv` contains the SUVR means (cerebellum cortex as a reference) of each freesurfer and pibindex ROIs of all your subjects in the native space.
 
 [vlpp-readme]: https://github.com/villeneuvelab/vlpp/blob/master/README.md
-[guillimin-job]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/91-guillimin-job-submit#h1-job-management-commands
+[mcgillHPC-job]: http://www.hpc.mcgill.ca/index.php/starthere/81-doc-pages/91-guillimin-job-submit#h1-job-management-commands
 [vlpp-default]: https://github.com/villeneuvelab/vlpp/blob/master/config/default.config

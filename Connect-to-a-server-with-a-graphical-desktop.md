@@ -6,15 +6,15 @@ You need to do the steps in this section only one time. Go to the next [section]
 
 ### Install VNC client
 
-Install a VNC client on your computer ([Real VNC][realvnc] or [TigerVNC][tigervnc]). During the installation, you only need to install the `client` and you don't need to install the `server`. `client` is the software to be able to connect your computer to another computer. `server` is the software to let another computer connect to your computer, which you don't need in this tutorial.
+Install the VNC client [TigerVNC][tigervnc] on your computer. The `client` software is able to connect your computer to another computer.
 
 ### VNC init
- 
-Log into guillimin as usual, and type `vncserver`. It will ask for a password. This password is used to access the virtual desktop you create on the server.
+
+Log into the visualization node, and type `vncserver`. It will ask for a password. This password is used to access the virtual desktop you create on the server.
 
 `vncserver`
 
-The command `vncserver` you just type already created a server. You won't need it so you should kill it properly. Type `vncserver -list` to find out the `X DISPLAY #` and then execute `vncserver -kill :?`. You have to replace `?` by the number you found with `vncserver -list`. Most of the time it's `vncserver -kill :1`
+The command `vncserver` you just type already created a server. You won't need it so you should kill it properly. Type `vncserver -list` to find out the `X DISPLAY #` and then execute `vncserver -kill :<display number>`. Most of the time it's `vncserver -kill :1`.
 
 Example:
 ```
@@ -119,6 +119,5 @@ For good practice, if you are done before the time you requested, use the `killS
 
 [More info here][usermeeting-vnc], it begins slide 14.
 
-[realvnc]: https://www.realvnc.com/download/vnc/
 [tigervnc]: http://tigervnc.org/
 [usermeeting-vnc]: http://www.hpc.mcgill.ca/downloads/user_meetings/McGillHPC-UsersMeeting-VNC-X2Go-XQuartz-20170413.pdf

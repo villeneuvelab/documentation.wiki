@@ -2,23 +2,23 @@
 
 # Villeneuve Lab cluster
 
-The lab cluster is part of `guillimin`  and this is where the lab is storing and analyzing most of the data. `guillimin` is part of the McGill University's centre for High Performance Computing (HPC). [Get started with their documentation][guillimin-doc].
+The lab cluster is your tool to store and to analyze data. It is part of the McGill University's centre for High Performance Computing (HPC). [Get started with their documentation][mcgillHPC-doc].
+
+You need a Compute Canada account to access it.
 
 1. [Compute Canada registration](./ComputeCanada-Registration)
 
 2. [Cluster Description and Access](./Cluster-Description)
 
-3. [guillimin status][guillimin-status]
+3. [McGill HPC status][mcgillHPC-status]
 
 4. [Using SSH keys for authentication (optional)](./Using-SSH-keys-for-authentication)
 
 # Working on the project space 
 
-1. [Neuroimaging on guillimin](./Guillimin-neuroimaging-softwares)
+1. [Softwares of the cluster](./Neuroimaging-softwares)
 
 2. [Files organization](./Files-organization)
-
-3. [Future of guillimin](./Future-of-guillimin)
 
 ## Linux
 
@@ -32,7 +32,7 @@ The lab cluster is part of `guillimin`  and this is where the lab is storing and
 
 1. [Hands-on tutorial](https://github.com/villeneuvelab/vlpp/wiki/PET-Tutorial)
 
-2. [Using the pipeline on `guillimin`](./VLPP-on-guillimin)
+2. [Using the pipeline on `guillimin`](./VLPP-on-the-cluster)
 
 ## Freesurfer
 
@@ -40,6 +40,6 @@ The lab cluster is part of `guillimin`  and this is where the lab is storing and
 
 ★ Feel free to report errors/typos/dead link ★
 
-[guillimin-doc]: http://www.hpc.mcgill.ca/index.php/starthere
-[guillimin-status]: http://www.hpc.mcgill.ca/index.php/guillimin-status
+[mcgillHPC-doc]: http://www.hpc.mcgill.ca/index.php/starthere
+[mcgillHPC-status]: http://www.hpc.mcgill.ca/index.php/guillimin-status
 [using-module]: https://docs.computecanada.ca/wiki/Utiliser_des_modules/en
